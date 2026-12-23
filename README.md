@@ -16,6 +16,7 @@ Dépôt compagnon public de l'ebook **_Le Cerveau et les Mains : Concevoir des a
 - **Format :** 12 chapitres + Annexes A–D, 30 schémas vectoriels, double piste *En clair / Sans code* & *Sous le capot (Python)*.
 - **Prix de lancement :** **5 000 FCFA (~7,50 €)** sur **Chariow** *(Mobile Money & carte bancaire)*.
 - **Site officiel :** https://lecerveauetlesmains.vercel.app/
+- **Contact :** [LinkedIn](https://www.linkedin.com/in/abdoul-karim-konate-15635b3b0) · [X (Twitter)](https://x.com/Karimpromax1)
 
 ## Licence & attribution
 

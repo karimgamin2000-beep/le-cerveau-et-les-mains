@@ -238,6 +238,24 @@ export default function HomePage() {
                   no-code) et la création de produits numériques pragmatiques
                   avec {SITE_CONFIG.brandName}.
                 </p>
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <a
+                    href={SITE_CONFIG.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-xs font-semibold text-gray-800 transition hover:border-brand hover:text-brand"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href={SITE_CONFIG.social.x}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-xs font-semibold text-gray-800 transition hover:border-brand hover:text-brand"
+                  >
+                    X (Twitter)
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -282,6 +300,22 @@ export default function HomePage() {
             <span>© 2027 {SITE_CONFIG.author} · Abidjan, Côte d&apos;Ivoire</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={SITE_CONFIG.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-gray-900"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={SITE_CONFIG.social.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-gray-900"
+            >
+              X
+            </a>
             <a
               href={SITE_CONFIG.githubRepoUrl}
               target="_blank"

@@ -30,6 +30,10 @@ export const SITE_CONFIG = {
   isCheckoutConfigured: true,
   siteUrl: "https://lecerveauetlesmains.vercel.app",
   githubRepoUrl: "https://github.com/karimgamin2000-beep/le-cerveau-et-les-mains",
+  social: {
+    linkedin: "https://www.linkedin.com/in/abdoul-karim-konate-15635b3b0",
+    x: "https://x.com/Karimpromax1",
+  },
   previewPdfPath: "/apercu-le-cerveau-et-les-mains.pdf",
   coverImagePath: "/couverture.png",
   wordmarkPath: "/software-factory-wordmark.png",
