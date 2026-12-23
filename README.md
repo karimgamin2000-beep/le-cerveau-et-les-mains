@@ -9,6 +9,7 @@ Dépôt compagnon public de l'ebook **_Le Cerveau et les Mains : Concevoir des a
 - [`glossaire.md`](./glossaire.md) — **Glossaire thématique complet (57 notions)** : fondamentaux IA/ML, infra, contexte & *context rot*, RAG, agents, écosystème (`MCP`, `connecteur`, `skill`, `plugin`, `artefact`, `browser/computer use`) + tableau *« L'écosystème en 10 secondes »*.
 - [`AGENTS.md`](./AGENTS.md) — **Fiche de contexte prête à copier** dans vos projets (`AGENTS.md` / `CLAUDE.md` / pipeline RAG) pour appliquer la méthode du livre dès le premier prompt.
 - [`checklist-production.md`](./checklist-production.md) — **Checklist de mise en production en 6 piliers** (poste, outils, mémoire, garde-fous, evals, déclencheurs).
+- [`code/`](./code/) — **Boutique / landing page officielle** (Next.js + Tailwind CSS), prête à déployer sur Vercel avec `Root Directory = code`.
 
 ## Se procurer le livre complet (105 pages PDF)
 

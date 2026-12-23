@@ -1,0 +1,218 @@
+export type CurrencyCode = "XOF" | "EUR";
+
+export interface ChapterItem {
+  number: string;
+  title: string;
+  summary: string;
+}
+
+export interface PartSection {
+  label: string;
+  title: string;
+  chapters: ChapterItem[];
+}
+
+export const SITE_CONFIG = {
+  brandName: "SoftwareFactory",
+  title: "Le Cerveau et les Mains",
+  subtitle: "Concevoir des agents IA en production",
+  tagline:
+    "Un ingénieur révèle comment les 1 % les plus performants conçoivent des agents d'IA.",
+  edition: "Édition 2027",
+  author: "Karim Konate",
+  pages: 105,
+  words: "28 700+",
+  diagrams: 30,
+  format: "PDF haute qualité",
+  language: "Français",
+  // TODO: Remplacer par l'URL exacte du produit Chariow une fois créé
+  chariowUrl: "https://chariow.com/REMPLACER-PAR-TON-LIEN-PRODUIT",
+  isCheckoutConfigured: false,
+  siteUrl: "https://lecerveauetlesmains.vercel.app",
+  githubRepoUrl: "https://github.com/karimgamin2000-beep/le-cerveau-et-les-mains",
+  previewPdfPath: "/apercu-le-cerveau-et-les-mains.pdf",
+  coverImagePath: "/couverture.png",
+  wordmarkPath: "/software-factory-wordmark.png",
+  prices: {
+    XOF: {
+      code: "XOF" as CurrencyCode,
+      label: "5 000 FCFA",
+      countryLabel: "Côte d'Ivoire (FCFA)",
+      approx: "≈ 7,50 €",
+    },
+    EUR: {
+      code: "EUR" as CurrencyCode,
+      label: "7,50 €",
+      countryLabel: "International (EUR)",
+      approx: "5 000 FCFA",
+    },
+  },
+  paymentMethods: [
+    "Wave",
+    "Orange Money",
+    "MTN MoMo",
+    "Moov Money",
+    "Carte bancaire",
+    "Visa / Mastercard",
+  ],
+  highlights: [
+    "Distinguer un simple chatbot d'un vrai agent autonome qui tourne en boucle",
+    "Définir des critères de fiabilité mesurables avant d'écrire une ligne de code",
+    "Assembler les 6 piliers : poste, outils, mémoire, garde-fous, evals et déclencheurs",
+    "Arbitrer lucidement entre Python sur mesure et automatisation no-code (n8n / Make)",
+    "Protéger vos agents contre les hallucinations et les injections de prompt",
+    "Maîtriser les 57 notions clés (MCP, connecteur, skill, plugin, artefact, context rot)",
+  ],
+  tableOfContents: [
+    {
+      label: "Partie 1",
+      title: "Le Cerveau",
+      chapters: [
+        {
+          number: "Ch. 1",
+          title: "Qu'est-ce qu'un agent d'IA (vraiment) ?",
+          summary: "Boucle d'agent, autonomie, différence avec un chatbot réactif.",
+        },
+        {
+          number: "Ch. 2",
+          title: "Histoire & paysage 2026 des agents",
+          summary: "OpenClaw vs NanoClaw, agents grand public et cas PME à Abidjan.",
+        },
+        {
+          number: "Ch. 3",
+          title: "Le socle technique sans maths inutiles",
+          summary: "Tokens, fenêtre de contexte, température, budget et MarkItDown.",
+        },
+        {
+          number: "Ch. 4",
+          title: "Pilier 1 : La description du poste",
+          summary: "Définir « fiable », précision/rappel, mode plan et validateur Python.",
+        },
+      ],
+    },
+    {
+      label: "Partie 2",
+      title: "Les Mains",
+      chapters: [
+        {
+          number: "Ch. 5",
+          title: "Pilier 2 : Les outils",
+          summary: "Schémas stricts, messages d'erreur guidants et moindre privilège.",
+        },
+        {
+          number: "Ch. 6",
+          title: "Pilier 3 : La mémoire",
+          summary: "SQLite durable, RAG et guide pratique « Cerveau IA » sur Git.",
+        },
+        {
+          number: "Ch. 7",
+          title: "Passer à l'action (Code & No-Code)",
+          summary: "API, webhooks, MCP et arbitrage réaliste Python vs n8n / Make.",
+        },
+      ],
+    },
+    {
+      label: "Partie 3",
+      title: "La Production",
+      chapters: [
+        {
+          number: "Ch. 8",
+          title: "Pilier 4 : Les garde-fous",
+          summary: "Contrôles déterministes en code, fail loudly et anti-injection.",
+        },
+        {
+          number: "Ch. 9",
+          title: "Pilier 5 : Les tests (evals)",
+          summary: "Jeu étiqueté + 4 pièges, détection de régression et tableau 6 chiffres.",
+        },
+        {
+          number: "Ch. 10",
+          title: "Pilier 6 : Les déclencheurs",
+          summary: "Routines cloud, prompt autosuffisant, fuseaux horaires et secrets.",
+        },
+      ],
+    },
+    {
+      label: "Partie 4",
+      title: "Ce que font les 1 % & Demain",
+      chapters: [
+        {
+          number: "Ch. 11",
+          title: "Étude de cas complète & passage à l'échelle",
+          summary: "Agent de veille complet, multi-agents, 10 erreurs fatales et plan 30 jours.",
+        },
+        {
+          number: "Ch. 12",
+          title: "De l'écran au monde physique",
+          summary: "IA physique, robots humanoïdes, modèles VLA et superviseur de sécurité.",
+        },
+      ],
+    },
+  ] satisfies PartSection[],
+  annexes: [
+    {
+      code: "Annexe A",
+      title: "Glossaire thématique (57 notions) & Checklist 6 piliers",
+      page: "p. 89",
+    },
+    {
+      code: "Annexe B",
+      title: "Fiche de contexte prête à copier (AGENTS.md / CLAUDE.md)",
+      page: "p. 93",
+    },
+    {
+      code: "Annexe C",
+      title: "Métiers IA & Data + 5 roadmaps roadmap.sh",
+      page: "p. 94",
+    },
+    {
+      code: "Annexe D",
+      title: "Bibliographie, standards techniques & outils",
+      page: "p. 95",
+    },
+  ],
+  freeResources: [
+    {
+      title: "Glossaire thématique (57 notions)",
+      description:
+        "Fondamentaux IA/ML, infra, context rot, RAG, sécurité et jargon plateforme (MCP, connecteur, skill, plugin, artefact, browser use).",
+      href: "https://github.com/karimgamin2000-beep/le-cerveau-et-les-mains/blob/main/glossaire.md",
+      badge: "Accès libre · GitHub",
+    },
+    {
+      title: "Fiche de contexte AGENTS.md",
+      description:
+        "9 principes d'ingénierie d'agents à copier directement dans vos dépôts ou votre pipeline RAG.",
+      href: "https://github.com/karimgamin2000-beep/le-cerveau-et-les-mains/blob/main/AGENTS.md",
+      badge: "Accès libre · GitHub",
+    },
+    {
+      title: "Checklist de mise en production",
+      description:
+        "Liste de contrôle opérationnelle couvrant les 6 piliers avant chaque déploiement d'agent.",
+      href: "https://github.com/karimgamin2000-beep/le-cerveau-et-les-mains/blob/main/checklist-production.md",
+      badge: "Accès libre · GitHub",
+    },
+    {
+      title: "Extrait PDF (pages liminaires & avant-propos)",
+      description:
+        "Découvrez le style du livre, l'anecdote Mens et Manus et la table des matières détaillée.",
+      href: "/apercu-le-cerveau-et-les-mains.pdf",
+      badge: "Aperçu PDF gratuit",
+    },
+  ],
+  comingSoon: [
+    {
+      title: "Kit d'évals & scripts Python",
+      description:
+        "Jeux de test piégés, validateurs de schémas et templates SQLite prêts à l'emploi.",
+      tag: "Bientôt",
+    },
+    {
+      title: "Ateliers pratiques agents IA",
+      description:
+        "Sessions guidées pour concevoir et déployer un premier agent métier de bout en bout.",
+      tag: "À venir",
+    },
+  ],
+};
