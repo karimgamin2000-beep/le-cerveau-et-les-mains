@@ -26,7 +26,7 @@ export function Navbar({ currency, onCurrencyChange }: NavbarProps) {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-gray-600 md:flex">
+        <nav className="hidden items-center gap-5 whitespace-nowrap text-sm font-medium text-gray-600 lg:flex">
           <a href="#details" className="transition hover:text-gray-900">
             Description
           </a>
@@ -37,7 +37,7 @@ export function Navbar({ currency, onCurrencyChange }: NavbarProps) {
             Sommaire
           </a>
           <a href="#ressources" className="transition hover:text-gray-900">
-            Ressources gratuites
+            Ressources
           </a>
           <a href="#auteur" className="transition hover:text-gray-900">
             À propos
