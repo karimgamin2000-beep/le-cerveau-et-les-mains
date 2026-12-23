@@ -25,9 +25,9 @@ export const SITE_CONFIG = {
   diagrams: 30,
   format: "PDF haute qualité",
   language: "Français",
-  // TODO: Remplacer par l'URL exacte du produit Chariow une fois créé
-  chariowUrl: "https://chariow.com/REMPLACER-PAR-TON-LIEN-PRODUIT",
-  isCheckoutConfigured: false,
+  // URL officielle du produit sur Chariow
+  chariowUrl: "https://yywjnlux.mychariow.shop/prd_m37tsq7o",
+  isCheckoutConfigured: true,
   siteUrl: "https://lecerveauetlesmains.vercel.app",
   githubRepoUrl: "https://github.com/karimgamin2000-beep/le-cerveau-et-les-mains",
   previewPdfPath: "/apercu-le-cerveau-et-les-mains.pdf",
