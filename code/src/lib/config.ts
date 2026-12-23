@@ -153,22 +153,22 @@ export const SITE_CONFIG = {
     {
       code: "Annexe A",
       title: "Glossaire thématique (57 notions) & Checklist 6 piliers",
-      page: "p. 89",
+      page: "p. 98",
     },
     {
       code: "Annexe B",
       title: "Fiche de contexte prête à copier (AGENTS.md / CLAUDE.md)",
-      page: "p. 93",
+      page: "p. 102",
     },
     {
       code: "Annexe C",
       title: "Métiers IA & Data + 5 roadmaps roadmap.sh",
-      page: "p. 94",
+      page: "p. 103",
     },
     {
       code: "Annexe D",
       title: "Bibliographie, standards techniques & outils",
-      page: "p. 95",
+      page: "p. 104",
     },
   ],
   freeResources: [
