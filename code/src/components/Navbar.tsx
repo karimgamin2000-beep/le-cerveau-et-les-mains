@@ -39,8 +39,8 @@ export function Navbar({ currency, onCurrencyChange }: NavbarProps) {
           <a href="#ressources" className="transition hover:text-gray-900">
             Ressources
           </a>
-          <a href="#auteur" className="transition hover:text-gray-900">
-            À propos
+          <a href="/biographie" className="transition hover:text-gray-900">
+            Biographie
           </a>
         </nav>
 

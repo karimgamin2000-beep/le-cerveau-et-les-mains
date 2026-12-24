@@ -292,6 +292,12 @@ export default function HomePage() {
                   >
                     X (Twitter)
                   </a>
+                  <a
+                    href="/biographie"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-brand-border bg-brand-light px-3.5 py-2 text-xs font-semibold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    Lire la biographie
+                  </a>
                 </div>
               </div>
             </div>
