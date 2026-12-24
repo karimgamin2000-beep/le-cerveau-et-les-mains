@@ -168,7 +168,7 @@ export function ProductTabs() {
                   <div className="flex justify-between border-b border-gray-100 pb-2">
                     <dt className="text-gray-500">Pagination</dt>
                     <dd className="font-semibold text-gray-900">
-                      {SITE_CONFIG.pages} pages
+                      {SITE_CONFIG.pages} p. (FR) · {SITE_CONFIG.pagesEn} p. (EN)
                     </dd>
                   </div>
                   <div className="flex justify-between border-b border-gray-100 pb-2">

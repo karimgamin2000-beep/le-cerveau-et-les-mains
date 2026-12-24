@@ -20,11 +20,12 @@ export const SITE_CONFIG = {
     "Un ingénieur révèle comment les 1 % les plus performants conçoivent des agents d'IA.",
   edition: "Édition 2027",
   author: "Karim Konate",
-  pages: 105,
-  words: "28 700+",
-  diagrams: 30,
-  format: "PDF haute qualité",
-  language: "Français",
+  pages: 117,
+  pagesEn: 115,
+  words: "31 700+",
+  diagrams: 45,
+  format: "Pack FR + EN (2 PDF haute qualité)",
+  language: "Français & Anglais (Pack FR + EN)",
   // URL officielle du produit sur Chariow
   chariowUrl: "https://yywjnlux.mychariow.shop/prd_m37tsq7o",
   isCheckoutConfigured: true,
@@ -36,6 +37,7 @@ export const SITE_CONFIG = {
   },
   previewPdfPath: "/apercu-le-cerveau-et-les-mains.pdf",
   coverImagePath: "/couverture.png",
+  coverImagePathEn: "/couverture-en.png",
   wordmarkPath: "/software-factory-wordmark.png",
   prices: {
     XOF: {
@@ -173,6 +175,21 @@ export const SITE_CONFIG = {
       code: "Annexe D",
       title: "Bibliographie, standards techniques & outils",
       page: "p. 104",
+    },
+    {
+      code: "Annexe E",
+      title: "Corrigés détaillés des 9 mini-exercices",
+      page: "p. 104",
+    },
+    {
+      code: "Annexe F",
+      title: "10 templates prêts à copier (fiche de poste, evals, SKILL.md, ROI)",
+      page: "p. 108",
+    },
+    {
+      code: "Annexe G",
+      title: "Atlas visuel : 15 schémas de synthèse & architectures",
+      page: "p. 111",
     },
   ],
   freeResources: [

@@ -19,6 +19,7 @@ import { StickyBuyBar } from "@/components/StickyBuyBar";
 
 export default function HomePage() {
   const [currency, setCurrency] = useState<CurrencyCode>("XOF");
+  const [coverLang, setCoverLang] = useState<"FR" | "EN">("FR");
   const [showHowToBuy, setShowHowToBuy] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -55,25 +56,60 @@ export default function HomePage() {
         {/* Hero 50/50 style Chariow */}
         <section className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pt-12">
           <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-            {/* Colonne gauche : Couverture */}
-            <div className="flex justify-center">
+            {/* Colonne gauche : Couverture FR / EN */}
+            <div className="flex flex-col items-center gap-3">
               <div className="w-full max-w-md overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 p-4 shadow-sm sm:p-6">
                 <img
-                  src={SITE_CONFIG.coverImagePath}
-                  alt={`Couverture du livre ${SITE_CONFIG.title}`}
+                  src={
+                    coverLang === "FR"
+                      ? SITE_CONFIG.coverImagePath
+                      : SITE_CONFIG.coverImagePathEn
+                  }
+                  alt={
+                    coverLang === "FR"
+                      ? `Couverture française — ${SITE_CONFIG.title}`
+                      : "English cover — The Brain and the Hands"
+                  }
                   className="mx-auto h-auto w-full rounded-lg border border-gray-200 bg-white object-contain shadow-md"
                 />
+              </div>
+              <div className="inline-flex items-center rounded-full border border-gray-200 bg-gray-50 p-1 text-xs font-semibold">
+                <button
+                  type="button"
+                  onClick={() => setCoverLang("FR")}
+                  className={`rounded-full px-3.5 py-1 transition ${
+                    coverLang === "FR"
+                      ? "bg-brand text-white shadow-sm"
+                      : "text-gray-600 hover:text-gray-900"
+                  }`}
+                >
+                  Couverture FR ({SITE_CONFIG.pages} p.)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCoverLang("EN")}
+                  className={`rounded-full px-3.5 py-1 transition ${
+                    coverLang === "EN"
+                      ? "bg-brand text-white shadow-sm"
+                      : "text-gray-600 hover:text-gray-900"
+                  }`}
+                >
+                  English Cover ({SITE_CONFIG.pagesEn} p.)
+                </button>
               </div>
             </div>
 
             {/* Colonne droite : Offre & CTA */}
             <div className="flex flex-col">
               <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
+                  Pack FR + EN inclus
+                </span>
                 <span className="inline-flex items-center rounded-full bg-brand-light px-3 py-1 text-xs font-semibold text-brand">
                   {SITE_CONFIG.edition}
                 </span>
                 <span className="inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-700">
-                  Ebook PDF · {SITE_CONFIG.pages} pages
+                  {SITE_CONFIG.pages} p. FR · {SITE_CONFIG.pagesEn} p. EN
                 </span>
                 <span className="inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-700">
                   {SITE_CONFIG.diagrams} schémas vectoriels
@@ -109,8 +145,9 @@ export default function HomePage() {
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-gray-500">
-                  Prix d&apos;entrée unique · Paiement sécurisé via Chariow ·
-                  Accès immédiat au PDF complet
+                  Prix unique · <strong>2 PDF inclus</strong> (FR{" "}
+                  {SITE_CONFIG.pages} p. + EN {SITE_CONFIG.pagesEn} p.) ·
+                  Paiement sécurisé via Chariow
                 </p>
 
                 <a
@@ -120,7 +157,7 @@ export default function HomePage() {
                   className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-brand-dark"
                 >
                   <ShoppingBag className="h-5 w-5" />
-                  <span>Obtenir l&apos;ebook — {price.label}</span>
+                  <span>Obtenir le pack FR + EN — {price.label}</span>
                 </a>
 
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-4 text-sm">

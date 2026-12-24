@@ -64,8 +64,9 @@ export function HowToBuyModal({ open, onClose }: HowToBuyModalProps) {
                 3. Téléchargement immédiat
               </p>
               <p>
-                Le PDF complet (105 pages) est envoyé instantanément sur votre
-                écran et par e-mail.
+                Les <strong>2 PDF complets</strong> (édition française 117 pages
+                + édition anglaise 115 pages) sont envoyés instantanément sur
+                votre écran et par e-mail.
               </p>
             </div>
           </li>

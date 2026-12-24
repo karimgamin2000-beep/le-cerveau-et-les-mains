@@ -37,7 +37,7 @@ export function StickyBuyBar({ currency }: StickyBuyBarProps) {
               {SITE_CONFIG.title}
             </p>
             <p className="truncate text-xs text-gray-500">
-              {SITE_CONFIG.edition} · {SITE_CONFIG.pages} pages PDF
+              Pack FR + EN · {SITE_CONFIG.pages} p. FR / {SITE_CONFIG.pagesEn} p. EN
             </p>
           </div>
         </div>
