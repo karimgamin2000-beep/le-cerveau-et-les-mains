@@ -82,7 +82,7 @@ export default function BiographiePage() {
               <img
                 src="/karim-1.jpg"
                 alt="Portrait de Karim Konate"
-                className="aspect-[3/4] w-full object-cover object-top grayscale contrast-105"
+                className="aspect-[3/4] w-full object-cover object-top"
               />
             </div>
 
@@ -230,7 +230,7 @@ export default function BiographiePage() {
               <img
                 src="/karim-2.jpg"
                 alt="Karim Konate en présentation"
-                className="aspect-[3/4] w-full object-cover object-center grayscale contrast-105"
+                className="aspect-[3/4] w-full object-cover object-center"
               />
             </div>
           </div>
