@@ -35,7 +35,10 @@ export default function BiographiePage() {
               className="inline-flex items-center gap-1.5 transition hover:text-gray-900"
             >
               <ArrowLeft className="h-4 w-4" />
-              <span>Le livre</span>
+              <span>Boutique</span>
+            </Link>
+            <Link href="/book" className="transition hover:text-gray-900">
+              Livre
             </Link>
             <a
               href={SITE_CONFIG.chariowUrl}
