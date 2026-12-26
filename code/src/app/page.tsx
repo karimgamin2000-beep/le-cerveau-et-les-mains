@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BookOpen,
   Check,
@@ -11,17 +11,26 @@ import {
   ShieldCheck,
   ShoppingBag,
 } from "lucide-react";
-import { CurrencyCode, SITE_CONFIG } from "@/lib/config";
+import { COPY_EN, CurrencyCode, SITE_CONFIG } from "@/lib/config";
+import { useLanguage } from "@/lib/LanguageContext";
 import { Navbar } from "@/components/Navbar";
 import { ProductTabs } from "@/components/ProductTabs";
 import { HowToBuyModal } from "@/components/HowToBuyModal";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
 
 export default function HomePage() {
+  const { lang } = useLanguage();
+  const isEn = lang === "en";
+  const copy = isEn ? COPY_EN : SITE_CONFIG;
+
   const [currency, setCurrency] = useState<CurrencyCode>("XOF");
   const [coverLang, setCoverLang] = useState<"FR" | "EN">("FR");
   const [showHowToBuy, setShowHowToBuy] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setCoverLang(lang === "en" ? "EN" : "FR");
+  }, [lang]);
 
   const price = SITE_CONFIG.prices[currency];
 
@@ -30,8 +39,8 @@ export default function HomePage() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: SITE_CONFIG.title,
-          text: SITE_CONFIG.tagline,
+          title: copy.title,
+          text: copy.tagline,
           url: shareUrl,
         });
         return;
@@ -83,7 +92,7 @@ export default function HomePage() {
                       : "text-gray-600 hover:text-gray-900"
                   }`}
                 >
-                  Couverture FR ({SITE_CONFIG.pages} p.)
+                  {isEn ? `French Cover (${SITE_CONFIG.pages} p.)` : `Couverture FR (${SITE_CONFIG.pages} p.)`}
                 </button>
                 <button
                   type="button"
@@ -103,35 +112,52 @@ export default function HomePage() {
             <div className="flex flex-col">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
-                  Pack FR + EN inclus
+                  {isEn ? "FR + EN Pack included" : "Pack FR + EN inclus"}
                 </span>
                 <span className="inline-flex items-center rounded-full bg-brand-light px-3 py-1 text-xs font-semibold text-brand">
-                  {SITE_CONFIG.edition}
+                  {copy.edition}
                 </span>
                 <span className="inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-700">
                   {SITE_CONFIG.pages} p. FR · {SITE_CONFIG.pagesEn} p. EN
                 </span>
                 <span className="inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-700">
-                  {SITE_CONFIG.diagrams} schémas vectoriels
+                  {SITE_CONFIG.diagrams} {isEn ? "vector diagrams" : "schémas vectoriels"}
                 </span>
               </div>
 
               <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-                {SITE_CONFIG.title}
+                {copy.title}
               </h1>
               <p className="mt-1.5 text-lg font-medium text-gray-700">
-                {SITE_CONFIG.subtitle}
+                {copy.subtitle}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                {SITE_CONFIG.tagline} Double piste pédagogique :{" "}
-                <strong className="font-semibold text-gray-900">
-                  En clair / Sans code
-                </strong>{" "}
-                &amp;{" "}
-                <strong className="font-semibold text-gray-900">
-                  Sous le capot (Python)
-                </strong>
-                .
+                {copy.tagline}{" "}
+                {isEn ? (
+                  <>
+                    Dual learning track:{" "}
+                    <strong className="font-semibold text-gray-900">
+                      In Plain English / No-Code
+                    </strong>{" "}
+                    &amp;{" "}
+                    <strong className="font-semibold text-gray-900">
+                      Under the Hood (Python)
+                    </strong>
+                    .
+                  </>
+                ) : (
+                  <>
+                    Double piste pédagogique :{" "}
+                    <strong className="font-semibold text-gray-900">
+                      En clair / Sans code
+                    </strong>{" "}
+                    &amp;{" "}
+                    <strong className="font-semibold text-gray-900">
+                      Sous le capot (Python)
+                    </strong>
+                    .
+                  </>
+                )}
               </p>
 
               {/* Prix unique */}
@@ -145,9 +171,19 @@ export default function HomePage() {
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-gray-500">
-                  Prix unique · <strong>2 PDF inclus</strong> (FR{" "}
-                  {SITE_CONFIG.pages} p. + EN {SITE_CONFIG.pagesEn} p.) ·
-                  Paiement sécurisé via Chariow
+                  {isEn ? (
+                    <>
+                      Single price · <strong>2 PDFs included</strong> (FR{" "}
+                      {SITE_CONFIG.pages} p. + EN {SITE_CONFIG.pagesEn} p.) ·
+                      Secure checkout via Chariow
+                    </>
+                  ) : (
+                    <>
+                      Prix unique · <strong>2 PDF inclus</strong> (FR{" "}
+                      {SITE_CONFIG.pages} p. + EN {SITE_CONFIG.pagesEn} p.) ·
+                      Paiement sécurisé via Chariow
+                    </>
+                  )}
                 </p>
 
                 <a
@@ -157,7 +193,11 @@ export default function HomePage() {
                   className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-brand-dark"
                 >
                   <ShoppingBag className="h-5 w-5" />
-                  <span>Obtenir le pack FR + EN — {price.label}</span>
+                  <span>
+                    {isEn
+                      ? `Get the FR + EN Pack — ${price.label}`
+                      : `Obtenir le pack FR + EN — ${price.label}`}
+                  </span>
                 </a>
 
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-4 text-sm">
@@ -168,7 +208,7 @@ export default function HomePage() {
                     className="inline-flex items-center gap-1.5 font-medium text-brand underline-offset-4 hover:underline"
                   >
                     <FileText className="h-4 w-4" />
-                    Aperçu gratuit (PDF)
+                    {isEn ? "Free preview (PDF)" : "Aperçu gratuit (PDF)"}
                   </a>
                   <span className="text-gray-300">|</span>
                   <a
@@ -178,7 +218,7 @@ export default function HomePage() {
                     className="inline-flex items-center gap-1.5 font-medium text-gray-700 underline-offset-4 hover:text-gray-900 hover:underline"
                   >
                     <FolderGit2 className="h-4 w-4" />
-                    Dépôt GitHub gratuit
+                    {isEn ? "Free GitHub repo" : "Dépôt GitHub gratuit"}
                   </a>
                 </div>
               </div>
@@ -186,7 +226,9 @@ export default function HomePage() {
               {/* Moyens de paiement */}
               <div className="mt-6">
                 <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-                  Moyens de paiement acceptés (via Chariow)
+                  {isEn
+                    ? "Accepted payment methods (via Chariow)"
+                    : "Moyens de paiement acceptés (via Chariow)"}
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {SITE_CONFIG.paymentMethods.map((method) => (
@@ -208,7 +250,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-1.5 transition hover:text-gray-900"
                 >
                   <HelpCircle className="h-4 w-4" />
-                  Comment acheter ?
+                  {isEn ? "How to buy?" : "Comment acheter ?"}
                 </button>
                 <button
                   type="button"
@@ -218,18 +260,18 @@ export default function HomePage() {
                   {copied ? (
                     <>
                       <Check className="h-4 w-4 text-emerald-600" />
-                      Lien copié
+                      {isEn ? "Link copied" : "Lien copié"}
                     </>
                   ) : (
                     <>
                       <Share2 className="h-4 w-4" />
-                      Partager
+                      {isEn ? "Share" : "Partager"}
                     </>
                   )}
                 </button>
                 <span className="inline-flex items-center gap-1.5 text-gray-500">
                   <ShieldCheck className="h-4 w-4 text-gray-400" />
-                  Paiement sécurisé
+                  {isEn ? "Secure payment" : "Paiement sécurisé"}
                 </span>
               </div>
             </div>
@@ -248,32 +290,47 @@ export default function HomePage() {
             <div className="grid gap-8 md:grid-cols-3 md:items-center">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-brand">
-                  À propos de l&apos;auteur
+                  {isEn ? "About the author" : "À propos de l'auteur"}
                 </p>
                 <h2 className="mt-1 text-2xl font-bold text-gray-900">
                   {SITE_CONFIG.author}
                 </h2>
                 <p className="mt-1 text-sm text-gray-500">
-                  Étudiant en informatique &amp; IA (IIT Côte d&apos;Ivoire) ·
-                  Fondateur de {SITE_CONFIG.brandName}
+                  {isEn
+                    ? `Computer Science & AI Student (IIT Côte d'Ivoire) · Founder of ${SITE_CONFIG.brandName}`
+                    : `Étudiant en informatique & IA (IIT Côte d'Ivoire) · Fondateur de ${SITE_CONFIG.brandName}`}
                 </p>
               </div>
               <div className="space-y-3 text-sm leading-relaxed text-gray-600 md:col-span-2">
                 <p>
-                  À l&apos;Institut International de Technologie (IIT) en Côte
-                  d&apos;Ivoire, la devise{" "}
-                  <strong className="font-semibold text-gray-900">
-                    Mens et Manus
-                  </strong>{" "}
-                  (« l&apos;esprit et la main ») résume toute ma démarche :
-                  comprendre les modèles en profondeur, puis bâtir des systèmes
-                  qui tiennent vraiment en production.
+                  {isEn ? (
+                    <>
+                      At the International Institute of Technology (IIT) in Côte
+                      d&apos;Ivoire, the motto{" "}
+                      <strong className="font-semibold text-gray-900">
+                        Mens et Manus
+                      </strong>{" "}
+                      (&ldquo;mind and hand&rdquo;) sums up my entire approach:
+                      understand the models deeply, then build systems that truly
+                      hold up in production.
+                    </>
+                  ) : (
+                    <>
+                      À l&apos;Institut International de Technologie (IIT) en Côte
+                      d&apos;Ivoire, la devise{" "}
+                      <strong className="font-semibold text-gray-900">
+                        Mens et Manus
+                      </strong>{" "}
+                      (« l&apos;esprit et la main ») résume toute ma démarche :
+                      comprendre les modèles en profondeur, puis bâtir des systèmes
+                      qui tiennent vraiment en production.
+                    </>
+                  )}
                 </p>
                 <p>
-                  J&apos;explore au quotidien l&apos;ingénierie d&apos;agents
-                  IA, l&apos;automatisation de processus métier (code &amp;
-                  no-code) et la création de produits numériques pragmatiques
-                  avec {SITE_CONFIG.brandName}.
+                  {isEn
+                    ? `Every day I explore AI agent engineering, business workflow automation (code & no-code), and pragmatic digital products with ${SITE_CONFIG.brandName}.`
+                    : `J'explore au quotidien l'ingénierie d'agents IA, l'automatisation de processus métier (code & no-code) et la création de produits numériques pragmatiques avec ${SITE_CONFIG.brandName}.`}
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a
@@ -296,7 +353,7 @@ export default function HomePage() {
                     href="/biographie"
                     className="inline-flex items-center gap-1.5 rounded-lg border border-brand-border bg-brand-light px-3.5 py-2 text-xs font-semibold text-brand transition hover:bg-brand hover:text-white"
                   >
-                    Lire la biographie
+                    {isEn ? "Read biography" : "Lire la biographie"}
                   </a>
                 </div>
               </div>
@@ -308,10 +365,14 @@ export default function HomePage() {
         <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-500">
             <BookOpen className="h-4 w-4 text-brand" />
-            <span>Prochainement chez {SITE_CONFIG.brandName}</span>
+            <span>
+              {isEn
+                ? `Coming soon from ${SITE_CONFIG.brandName}`
+                : `Prochainement chez ${SITE_CONFIG.brandName}`}
+            </span>
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {SITE_CONFIG.comingSoon.map((item) => (
+            {copy.comingSoon.map((item) => (
               <div
                 key={item.title}
                 className="rounded-xl border border-dashed border-gray-300 bg-white p-5"
@@ -365,7 +426,7 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="hover:text-gray-900"
             >
-              GitHub compagnon
+              {isEn ? "Companion GitHub" : "GitHub compagnon"}
             </a>
             <a
               href={SITE_CONFIG.previewPdfPath}
@@ -373,14 +434,14 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="hover:text-gray-900"
             >
-              Aperçu PDF
+              {isEn ? "PDF Preview" : "Aperçu PDF"}
             </a>
             <button
               type="button"
               onClick={() => setShowHowToBuy(true)}
               className="hover:text-gray-900"
             >
-              Aide &amp; achat
+              {isEn ? "Help & buying" : "Aide & achat"}
             </button>
           </div>
         </div>

@@ -237,3 +237,192 @@ export const SITE_CONFIG = {
     },
   ],
 };
+
+export const COPY_EN = {
+  title: "The Brain and the Hands",
+  subtitle: "Designing Production-Ready AI Agents",
+  tagline:
+    "An engineer reveals how the top 1% design reliable AI agents.",
+  edition: "2027 Edition",
+  format: "FR + EN Pack (2 high-quality PDFs)",
+  language: "French & English (FR + EN Pack)",
+  countryLabels: {
+    XOF: "Côte d'Ivoire (FCFA)",
+    EUR: "International (EUR)",
+  },
+  highlights: [
+    "Distinguish a simple chatbot from a true autonomous agent running in a loop",
+    "Define measurable reliability criteria before writing a single line of code",
+    "Assemble the 6 pillars: job spec, tools, memory, guardrails, evals, and triggers",
+    "Choose pragmatically between custom Python and no-code automation (n8n / Make)",
+    "Protect your agents against hallucinations and prompt injections",
+    "Master 57 key concepts (MCP, connector, skill, plugin, artifact, context rot)",
+  ],
+  tableOfContents: [
+    {
+      label: "Part 1",
+      title: "The Brain",
+      chapters: [
+        {
+          number: "Ch. 1",
+          title: "From Chatbot to Agent",
+          summary: "Agent loop, autonomy, and how it differs from a reactive chatbot.",
+        },
+        {
+          number: "Ch. 2",
+          title: "Brief History & 2026 Agent Landscape",
+          summary: "OpenClaw vs NanoClaw, consumer agents, and an Abidjan SME case.",
+        },
+        {
+          number: "Ch. 3",
+          title: "Technical Foundations Without Unnecessary Math",
+          summary: "Tokens, context window, temperature, budget, and MarkItDown.",
+        },
+        {
+          number: "Ch. 4",
+          title: "Pillar 1: The Job Description",
+          summary: "Defining 'reliable', precision/recall, plan mode, and Python validator.",
+        },
+      ],
+    },
+    {
+      label: "Part 2",
+      title: "The Hands",
+      chapters: [
+        {
+          number: "Ch. 5",
+          title: "Pillar 2: The Tools",
+          summary: "Strict schemas, guiding error messages, and least privilege.",
+        },
+        {
+          number: "Ch. 6",
+          title: "Pillar 3: Memory",
+          summary: "Durable SQLite, RAG, and a practical 'AI Brain' guide on Git.",
+        },
+        {
+          number: "Ch. 7",
+          title: "Taking Action (Code & No-Code)",
+          summary: "APIs, webhooks, MCP, and realistic Python vs n8n / Make trade-offs.",
+        },
+      ],
+    },
+    {
+      label: "Part 3",
+      title: "Production",
+      chapters: [
+        {
+          number: "Ch. 8",
+          title: "Pillar 4: Guardrails",
+          summary: "Deterministic checks in code, fail loudly, and anti-injection.",
+        },
+        {
+          number: "Ch. 9",
+          title: "Pillar 5: Testing (Evals)",
+          summary: "Labeled set + 4 traps, regression detection, and 6-number dashboard.",
+        },
+        {
+          number: "Ch. 10",
+          title: "Pillar 6: Triggers",
+          summary: "Cloud routines, self-contained prompts, timezones, and secrets.",
+        },
+      ],
+    },
+    {
+      label: "Part 4",
+      title: "What the Top 1% Do & Tomorrow",
+      chapters: [
+        {
+          number: "Ch. 11",
+          title: "Full Case Study & Scaling Up",
+          summary: "End-to-end watch agent, multi-agent, 10 fatal mistakes, and 30-day plan.",
+        },
+        {
+          number: "Ch. 12",
+          title: "From Screen to the Physical World",
+          summary: "Physical AI, humanoid robots, VLA models, and safety supervisor.",
+        },
+      ],
+    },
+  ] satisfies PartSection[],
+  annexes: [
+    {
+      code: "Appendix A",
+      title: "Thematic Glossary (57 concepts) & 6-Pillar Checklist",
+      page: "p. 98",
+    },
+    {
+      code: "Appendix B",
+      title: "Copy-ready Context Sheet (AGENTS.md / CLAUDE.md)",
+      page: "p. 102",
+    },
+    {
+      code: "Appendix C",
+      title: "AI & Data Careers + 5 roadmap.sh Paths",
+      page: "p. 103",
+    },
+    {
+      code: "Appendix D",
+      title: "Bibliography, Technical Standards & Tools",
+      page: "p. 104",
+    },
+    {
+      code: "Appendix E",
+      title: "Detailed Solutions for the 9 Mini-Exercises",
+      page: "p. 104",
+    },
+    {
+      code: "Appendix F",
+      title: "10 Copy-Ready Templates (job spec, evals, SKILL.md, ROI)",
+      page: "p. 108",
+    },
+    {
+      code: "Appendix G",
+      title: "Visual Atlas: 15 Architecture & Synthesis Diagrams",
+      page: "p. 111",
+    },
+  ],
+  freeResources: [
+    {
+      title: "Thematic Glossary (57 concepts)",
+      description:
+        "AI/ML fundamentals, infra, context rot, RAG, safety, and platform jargon (MCP, connector, skill, plugin, artifact, browser use).",
+      href: "https://github.com/karimgamin2000-beep/le-cerveau-et-les-mains/blob/main/glossaire.md",
+      badge: "Free access · GitHub",
+    },
+    {
+      title: "AGENTS.md Context Sheet",
+      description:
+        "9 agent engineering principles ready to copy into your repos or RAG pipeline.",
+      href: "https://github.com/karimgamin2000-beep/le-cerveau-et-les-mains/blob/main/AGENTS.md",
+      badge: "Free access · GitHub",
+    },
+    {
+      title: "Production Checklist",
+      description:
+        "Operational checklist covering all 6 pillars before every agent deployment.",
+      href: "https://github.com/karimgamin2000-beep/le-cerveau-et-les-mains/blob/main/checklist-production.md",
+      badge: "Free access · GitHub",
+    },
+    {
+      title: "Free PDF Preview (front matter & foreword)",
+      description:
+        "Explore the book's style, the Mens et Manus anecdote, and the full table of contents.",
+      href: "/apercu-le-cerveau-et-les-mains.pdf",
+      badge: "Free PDF preview",
+    },
+  ],
+  comingSoon: [
+    {
+      title: "Evals Kit & Python Scripts",
+      description:
+        "Trapped test sets, schema validators, and ready-to-use SQLite templates.",
+      tag: "Soon",
+    },
+    {
+      title: "Hands-On AI Agent Workshops",
+      description:
+        "Guided sessions to design and ship your first end-to-end business agent.",
+      tag: "Upcoming",
+    },
+  ],
+};

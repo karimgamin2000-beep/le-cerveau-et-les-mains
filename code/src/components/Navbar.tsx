@@ -1,7 +1,9 @@
 "use client";
 
 import { Globe } from "lucide-react";
-import { CurrencyCode, SITE_CONFIG } from "@/lib/config";
+import { COPY_EN, CurrencyCode, SITE_CONFIG } from "@/lib/config";
+import { useLanguage } from "@/lib/LanguageContext";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 interface NavbarProps {
   currency: CurrencyCode;
@@ -9,10 +11,13 @@ interface NavbarProps {
 }
 
 export function Navbar({ currency, onCurrencyChange }: NavbarProps) {
+  const { lang } = useLanguage();
+  const isEn = lang === "en";
+
   return (
     <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <a href="#top" className="flex items-center gap-2.5 shrink-0">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <a href="#top" className="flex shrink-0 items-center gap-2.5">
           <img
             src={SITE_CONFIG.wordmarkPath}
             alt={SITE_CONFIG.brandName}
@@ -22,40 +27,45 @@ export function Navbar({ currency, onCurrencyChange }: NavbarProps) {
             |
           </span>
           <span className="hidden text-sm font-semibold text-gray-900 sm:inline">
-            {SITE_CONFIG.title}
+            {isEn ? COPY_EN.title : SITE_CONFIG.title}
           </span>
         </a>
 
         <nav className="hidden items-center gap-5 whitespace-nowrap text-sm font-medium text-gray-600 lg:flex">
           <a href="#details" className="transition hover:text-gray-900">
-            Description
+            {isEn ? "Description" : "Description"}
           </a>
-          <a
-            href="#details"
-            className="transition hover:text-gray-900"
-          >
-            Sommaire
+          <a href="#details" className="transition hover:text-gray-900">
+            {isEn ? "Contents" : "Sommaire"}
           </a>
           <a href="#ressources" className="transition hover:text-gray-900">
-            Ressources
+            {isEn ? "Resources" : "Ressources"}
           </a>
           <a href="/book" className="transition hover:text-gray-900">
-            Livre
+            {isEn ? "Book" : "Livre"}
           </a>
           <a href="/biographie" className="transition hover:text-gray-900">
-            Biographie
+            {isEn ? "Biography" : "Biographie"}
           </a>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => onCurrencyChange(currency === "XOF" ? "EUR" : "XOF")}
-          className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:border-gray-300 hover:bg-gray-100"
-          aria-label="Changer de devise d'affichage"
-        >
-          <Globe className="h-3.5 w-3.5 text-gray-500" />
-          <span>{SITE_CONFIG.prices[currency].countryLabel}</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <LanguageSwitcher />
+          <button
+            type="button"
+            onClick={() => onCurrencyChange(currency === "XOF" ? "EUR" : "XOF")}
+            className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:border-gray-300 hover:bg-gray-100"
+            aria-label={isEn ? "Switch display currency" : "Changer de devise d'affichage"}
+          >
+            <Globe className="h-3.5 w-3.5 text-gray-500" />
+            <span className="hidden sm:inline">
+              {isEn
+                ? COPY_EN.countryLabels[currency]
+                : SITE_CONFIG.prices[currency].countryLabel}
+            </span>
+            <span className="sm:hidden">{currency === "XOF" ? "FCFA" : "EUR"}</span>
+          </button>
+        </div>
       </div>
     </header>
   );

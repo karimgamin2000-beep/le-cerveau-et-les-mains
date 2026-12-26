@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { ShoppingBag } from "lucide-react";
-import { CurrencyCode, SITE_CONFIG } from "@/lib/config";
+import { COPY_EN, CurrencyCode, SITE_CONFIG } from "@/lib/config";
+import { useLanguage } from "@/lib/LanguageContext";
 
 interface StickyBuyBarProps {
   currency: CurrencyCode;
 }
 
 export function StickyBuyBar({ currency }: StickyBuyBarProps) {
+  const { lang } = useLanguage();
+  const isEn = lang === "en";
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -28,16 +31,17 @@ export function StickyBuyBar({ currency }: StickyBuyBarProps) {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <img
-            src={SITE_CONFIG.coverImagePath}
-            alt={SITE_CONFIG.title}
+            src={isEn ? SITE_CONFIG.coverImagePathEn : SITE_CONFIG.coverImagePath}
+            alt={isEn ? COPY_EN.title : SITE_CONFIG.title}
             className="h-11 w-9 shrink-0 rounded border border-gray-200 object-cover"
           />
           <div className="min-w-0">
             <p className="truncate text-sm font-bold text-gray-900">
-              {SITE_CONFIG.title}
+              {isEn ? COPY_EN.title : SITE_CONFIG.title}
             </p>
             <p className="truncate text-xs text-gray-500">
-              Pack FR + EN · {SITE_CONFIG.pages} p. FR / {SITE_CONFIG.pagesEn} p. EN
+              {isEn ? "FR + EN Pack" : "Pack FR + EN"} · {SITE_CONFIG.pages} p. FR /{" "}
+              {SITE_CONFIG.pagesEn} p. EN
             </p>
           </div>
         </div>
@@ -54,7 +58,9 @@ export function StickyBuyBar({ currency }: StickyBuyBarProps) {
             className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark sm:px-5"
           >
             <ShoppingBag className="h-4 w-4" />
-            <span>Acheter ({price.label})</span>
+            <span>
+              {isEn ? `Buy (${price.label})` : `Acheter (${price.label})`}
+            </span>
           </a>
         </div>
       </div>

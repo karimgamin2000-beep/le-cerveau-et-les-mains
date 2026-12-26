@@ -1,6 +1,8 @@
 "use client";
 
 import { X, CreditCard, Download, Smartphone } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/config";
+import { useLanguage } from "@/lib/LanguageContext";
 
 interface HowToBuyModalProps {
   open: boolean;
@@ -8,6 +10,9 @@ interface HowToBuyModalProps {
 }
 
 export function HowToBuyModal({ open, onClose }: HowToBuyModalProps) {
+  const { lang } = useLanguage();
+  const isEn = lang === "en";
+
   if (!open) return null;
 
   return (
@@ -20,13 +25,15 @@ export function HowToBuyModal({ open, onClose }: HowToBuyModalProps) {
       <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
         <div className="flex items-start justify-between gap-4">
           <h2 id="how-to-buy-title" className="text-lg font-bold text-gray-900">
-            Comment acheter et recevoir l&apos;ebook ?
+            {isEn
+              ? "How to buy and receive the ebook?"
+              : "Comment acheter et recevoir l'ebook ?"}
           </h2>
           <button
             type="button"
             onClick={onClose}
             className="rounded-lg p-1 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
-            aria-label="Fermer"
+            aria-label={isEn ? "Close" : "Fermer"}
           >
             <X className="h-5 w-5" />
           </button>
@@ -39,9 +46,15 @@ export function HowToBuyModal({ open, onClose }: HowToBuyModalProps) {
             </span>
             <div>
               <p className="font-semibold text-gray-900">
-                1. Cliquez sur « Obtenir l&apos;ebook »
+                {isEn
+                  ? '1. Click "Get the FR + EN Pack"'
+                  : "1. Cliquez sur « Obtenir le pack FR + EN »"}
               </p>
-              <p>Vous êtes redirigé vers la page sécurisée Chariow.</p>
+              <p>
+                {isEn
+                  ? "You are redirected to the secure Chariow checkout page."
+                  : "Vous êtes redirigé vers la page sécurisée Chariow."}
+              </p>
             </div>
           </li>
           <li className="flex gap-3">
@@ -50,9 +63,11 @@ export function HowToBuyModal({ open, onClose }: HowToBuyModalProps) {
             </span>
             <div>
               <p className="font-semibold text-gray-900">
-                2. Payez par Mobile Money ou carte
+                {isEn
+                  ? "2. Pay via Mobile Money or card"
+                  : "2. Payez par Mobile Money ou carte"}
               </p>
-              <p>Wave, Orange Money, MTN MoMo, Moov Money, Visa ou Mastercard.</p>
+              <p>Wave, Orange Money, MTN MoMo, Moov Money, Visa, Mastercard.</p>
             </div>
           </li>
           <li className="flex gap-3">
@@ -61,12 +76,24 @@ export function HowToBuyModal({ open, onClose }: HowToBuyModalProps) {
             </span>
             <div>
               <p className="font-semibold text-gray-900">
-                3. Téléchargement immédiat
+                {isEn ? "3. Instant download" : "3. Téléchargement immédiat"}
               </p>
               <p>
-                Les <strong>2 PDF complets</strong> (édition française 117 pages
-                + édition anglaise 115 pages) sont envoyés instantanément sur
-                votre écran et par e-mail.
+                {isEn ? (
+                  <>
+                    Both <strong>complete PDFs</strong> (French edition{" "}
+                    {SITE_CONFIG.pages} pages + English edition{" "}
+                    {SITE_CONFIG.pagesEn} pages) are delivered instantly on
+                    screen and by email.
+                  </>
+                ) : (
+                  <>
+                    Les <strong>2 PDF complets</strong> (édition française{" "}
+                    {SITE_CONFIG.pages} pages + édition anglaise{" "}
+                    {SITE_CONFIG.pagesEn} pages) sont envoyés instantanément sur
+                    votre écran et par e-mail.
+                  </>
+                )}
               </p>
             </div>
           </li>
@@ -77,7 +104,7 @@ export function HowToBuyModal({ open, onClose }: HowToBuyModalProps) {
           onClick={onClose}
           className="mt-6 w-full rounded-lg bg-gray-900 py-2.5 text-sm font-semibold text-white transition hover:bg-gray-800"
         >
-          Compris
+          {isEn ? "Got it" : "Compris"}
         </button>
       </div>
     </div>

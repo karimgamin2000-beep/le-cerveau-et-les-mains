@@ -11,11 +11,14 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/config";
+import { COPY_EN, SITE_CONFIG } from "@/lib/config";
+import { useLanguage } from "@/lib/LanguageContext";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 interface SlideItem {
   id: string;
   label: string;
+  labelEn: string;
   type: "single" | "spread";
   src?: string;
   alt?: string;
@@ -28,6 +31,7 @@ const SLIDES: SlideItem[] = [
   {
     id: "fr-front",
     label: "1ʳᵉ de couverture (FR)",
+    labelEn: "Front Cover (FR)",
     type: "single",
     src: SITE_CONFIG.coverImagePath,
     alt: "Couverture française — Le Cerveau et les Mains",
@@ -35,6 +39,7 @@ const SLIDES: SlideItem[] = [
   {
     id: "fr-back",
     label: "4ᵉ de couverture (FR)",
+    labelEn: "Back Cover (FR)",
     type: "single",
     src: "/quatrieme-couverture.png",
     alt: "4e de couverture française — Le Cerveau et les Mains",
@@ -42,6 +47,7 @@ const SLIDES: SlideItem[] = [
   {
     id: "fr-spread",
     label: "Couverture complète (FR)",
+    labelEn: "Full Cover Spread (FR)",
     type: "spread",
     backSrc: "/quatrieme-couverture.png",
     frontSrc: SITE_CONFIG.coverImagePath,
@@ -50,6 +56,7 @@ const SLIDES: SlideItem[] = [
   {
     id: "en-front",
     label: "Front Cover (EN)",
+    labelEn: "Front Cover (EN)",
     type: "single",
     src: SITE_CONFIG.coverImagePathEn,
     alt: "English cover — The Brain and the Hands",
@@ -57,6 +64,7 @@ const SLIDES: SlideItem[] = [
   {
     id: "en-back",
     label: "Back Cover (EN)",
+    labelEn: "Back Cover (EN)",
     type: "single",
     src: "/quatrieme-couverture-en.png",
     alt: "English back cover — The Brain and the Hands",
@@ -64,6 +72,7 @@ const SLIDES: SlideItem[] = [
   {
     id: "en-spread",
     label: "Full Cover Spread (EN)",
+    labelEn: "Full Cover Spread (EN)",
     type: "spread",
     backSrc: "/quatrieme-couverture-en.png",
     frontSrc: SITE_CONFIG.coverImagePathEn,
@@ -72,6 +81,10 @@ const SLIDES: SlideItem[] = [
 ];
 
 export default function BookPage() {
+  const { lang } = useLanguage();
+  const isEn = lang === "en";
+  const copy = isEn ? COPY_EN : SITE_CONFIG;
+
   const [startIdx, setStartIdx] = useState(0);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
@@ -104,7 +117,6 @@ export default function BookPage() {
     (startIdx + 2) % SLIDES.length,
   ];
 
-  // Dynamic column ratio so whichever slot holds a "spread" gets ~2x width!
   const gridColsClass = visibleIndices.map((i) =>
     SLIDES[i].type === "spread" ? "lg:col-span-2" : "lg:col-span-1"
   );
@@ -115,7 +127,7 @@ export default function BookPage() {
     <div className="min-h-screen bg-white text-gray-900">
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/" className="flex shrink-0 items-center gap-2.5">
             <img
               src={SITE_CONFIG.wordmarkPath}
@@ -126,24 +138,25 @@ export default function BookPage() {
               |
             </span>
             <span className="hidden text-sm font-semibold text-gray-900 sm:inline">
-              {SITE_CONFIG.title}
+              {copy.title}
             </span>
           </Link>
 
-          <nav className="flex items-center gap-4 text-sm font-medium text-gray-600">
+          <nav className="flex items-center gap-3 text-sm font-medium text-gray-600 sm:gap-4">
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 transition hover:text-gray-900"
             >
               <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">Boutique</span>
+              <span className="hidden sm:inline">{isEn ? "Store" : "Boutique"}</span>
             </Link>
             <Link
               href="/biographie"
-              className="transition hover:text-gray-900"
+              className="hidden transition hover:text-gray-900 sm:inline"
             >
-              Biographie
+              {isEn ? "Biography" : "Biographie"}
             </Link>
+            <LanguageSwitcher />
             <a
               href={SITE_CONFIG.chariowUrl}
               target="_blank"
@@ -151,21 +164,24 @@ export default function BookPage() {
               className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-brand-dark sm:text-sm"
             >
               <ShoppingBag className="h-3.5 w-3.5" />
-              <span>Pack FR + EN</span>
+              <span>{isEn ? "FR + EN Pack" : "Pack FR + EN"}</span>
             </a>
           </nav>
         </div>
       </header>
 
       <main>
-        {/* Band 1: Hero sombre présentant le livre (exact inspiration capture 1 AfricanGeek /book) */}
+        {/* Band 1: Hero sombre présentant le livre */}
         <section className="relative overflow-hidden bg-gradient-to-br from-[#340509] via-[#4C070E] to-[#6B0A13] text-white">
           <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-10 sm:px-6 md:grid-cols-[1.15fr_1fr] md:py-14 lg:gap-10">
-            {/* Uploaded 3D dual paperback image — seamless edge blend into site burgundy */}
             <div className="relative mx-auto w-full">
               <img
-                src="/book-hero-3d.jpg"
-                alt="Le Cerveau et les Mains — 1re et 4e de couverture en 3D"
+                src="/book-hero-3d.png"
+                alt={
+                  isEn
+                    ? "The Brain and the Hands — 3D front and back covers"
+                    : "Le Cerveau et les Mains — 1re et 4e de couverture en 3D"
+                }
                 className="block h-auto w-full object-contain"
                 style={{
                   WebkitMaskImage:
@@ -176,40 +192,75 @@ export default function BookPage() {
               />
             </div>
 
-            {/* Book editorial pitch right */}
             <div className="space-y-5">
               <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-                Le Cerveau et les Mains
+                {copy.title}
               </h1>
               <div className="space-y-4 text-[0.98rem] leading-[1.78] text-white/90">
-                <p>
-                  <strong>Le Cerveau et les Mains</strong> est bien plus
-                  qu&apos;un simple tutoriel sur l&apos;IA : c&apos;est un guide
-                  pratique pour concevoir des <strong>agents d&apos;IA</strong>{" "}
-                  qui tiennent vraiment en production. À travers une approche
-                  rigoureuse et accessible, l&apos;ouvrage comble le fossé entre
-                  les papiers de recherche jargonneux et les démos fragiles qui
-                  s&apos;effondrent au premier cas réel.
-                </p>
-                <p>
-                  Construit autour d&apos;une métaphore inoubliable —{" "}
-                  <em>le cerveau</em> (le LLM qui raisonne) et{" "}
-                  <em>les mains</em> (les outils, API, mémoire durable et
-                  garde-fous en code qui agissent) — le livre réunit les{" "}
-                  <strong>6 piliers essentiels</strong> : fiche de poste,
-                  outils, mémoire, garde-fous, évaluations piégées et
-                  déclencheurs cloud.
-                </p>
-                <p>
-                  Livré en <strong>Pack bilingue FR + EN</strong> ({SITE_CONFIG.pages}{" "}
-                  pages en français + {SITE_CONFIG.pagesEn} pages en anglais,{" "}
-                  <em>The Brain and the Hands</em>), avec{" "}
-                  <strong>45 schémas vectoriels</strong> et une double piste{" "}
-                  <em>En clair / Sans code</em> &amp;{" "}
-                  <em>Sous le capot (Python)</em>, il s&apos;adresse autant aux
-                  développeurs et étudiants qu&apos;aux entrepreneurs et profils
-                  no-code.
-                </p>
+                {isEn ? (
+                  <>
+                    <p>
+                      <strong>The Brain and the Hands</strong> is far more than
+                      another AI tutorial: it is a practical guide to designing{" "}
+                      <strong>AI agents</strong> that truly hold up in
+                      production. Rigorous yet accessible, it bridges the gap
+                      between jargon-heavy research papers and fragile demos
+                      that break on the first real case.
+                    </p>
+                    <p>
+                      Built around one unforgettable metaphor —{" "}
+                      <em>the brain</em> (the LLM that reasons) and{" "}
+                      <em>the hands</em> (tools, APIs, durable memory, and code
+                      guardrails that act) — the book covers the{" "}
+                      <strong>6 essential pillars</strong>: job spec, tools,
+                      memory, guardrails, trapped evaluations, and cloud
+                      triggers.
+                    </p>
+                    <p>
+                      Delivered as a <strong>bilingual FR + EN Pack</strong> (
+                      {SITE_CONFIG.pages} pages in French +{" "}
+                      {SITE_CONFIG.pagesEn} pages in English), with{" "}
+                      <strong>45 vector diagrams</strong> and a dual{" "}
+                      <em>In Plain English / No-Code</em> &amp;{" "}
+                      <em>Under the Hood (Python)</em> track, it serves
+                      developers, students, founders, and no-code builders
+                      alike.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      <strong>Le Cerveau et les Mains</strong> est bien plus
+                      qu&apos;un simple tutoriel sur l&apos;IA : c&apos;est un
+                      guide pratique pour concevoir des{" "}
+                      <strong>agents d&apos;IA</strong> qui tiennent vraiment en
+                      production. À travers une approche rigoureuse et
+                      accessible, l&apos;ouvrage comble le fossé entre les
+                      papiers de recherche jargonneux et les démos fragiles qui
+                      s&apos;effondrent au premier cas réel.
+                    </p>
+                    <p>
+                      Construit autour d&apos;une métaphore inoubliable —{" "}
+                      <em>le cerveau</em> (le LLM qui raisonne) et{" "}
+                      <em>les mains</em> (les outils, API, mémoire durable et
+                      garde-fous en code qui agissent) — le livre réunit les{" "}
+                      <strong>6 piliers essentiels</strong> : fiche de poste,
+                      outils, mémoire, garde-fous, évaluations piégées et
+                      déclencheurs cloud.
+                    </p>
+                    <p>
+                      Livré en <strong>Pack bilingue FR + EN</strong> (
+                      {SITE_CONFIG.pages} pages en français +{" "}
+                      {SITE_CONFIG.pagesEn} pages en anglais,{" "}
+                      <em>The Brain and the Hands</em>), avec{" "}
+                      <strong>45 schémas vectoriels</strong> et une double
+                      piste <em>En clair / Sans code</em> &amp;{" "}
+                      <em>Sous le capot (Python)</em>, il s&apos;adresse autant
+                      aux développeurs et étudiants qu&apos;aux entrepreneurs et
+                      profils no-code.
+                    </p>
+                  </>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -220,7 +271,11 @@ export default function BookPage() {
                   className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-bold text-brand shadow-md transition hover:bg-gray-100"
                 >
                   <ShoppingBag className="h-4 w-4" />
-                  <span>Obtenir le Pack FR + EN — 5 000 FCFA</span>
+                  <span>
+                    {isEn
+                      ? "Get the FR + EN Pack — 5,000 FCFA"
+                      : "Obtenir le Pack FR + EN — 5 000 FCFA"}
+                  </span>
                 </a>
                 <a
                   href={SITE_CONFIG.previewPdfPath}
@@ -229,7 +284,7 @@ export default function BookPage() {
                   className="inline-flex items-center gap-2 rounded-lg border border-white/35 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
                 >
                   <FileText className="h-4 w-4" />
-                  <span>Extrait PDF</span>
+                  <span>{isEn ? "PDF Preview" : "Extrait PDF"}</span>
                 </a>
               </div>
             </div>
@@ -240,7 +295,7 @@ export default function BookPage() {
         <section className="mx-auto max-w-6xl px-4 pb-12 pt-14 sm:px-6">
           <div className="flex items-center gap-5">
             <h2 className="shrink-0 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-              À propos de l&apos;auteur
+              {isEn ? "About the author" : "À propos de l'auteur"}
             </h2>
             <div className="h-2.5 flex-1 bg-brand" aria-hidden="true" />
           </div>
@@ -249,78 +304,122 @@ export default function BookPage() {
             <div className="mx-auto w-full max-w-[260px] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
               <img
                 src="/karim-1.jpg"
-                alt="Karim Konate en veste"
+                alt="Karim Konate"
                 className="aspect-[4/5] w-full object-cover object-top"
               />
             </div>
 
             <div className="space-y-4 text-[1.02rem] leading-[1.78] text-gray-700">
-              <p>
-                <strong className="font-semibold text-gray-900">
-                  Karim Konate
-                </strong>{" "}
-                est étudiant en Computer Science à l&apos;Institut International
-                de Technologie (<strong>IIT / VITIB</strong>, Côte d&apos;Ivoire,
-                cursus bilingue anglais), fondateur de{" "}
-                <strong className="font-semibold text-gray-900">
-                  {SITE_CONFIG.brandName}
-                </strong>{" "}
-                et auteur de{" "}
-                <em>
-                  {SITE_CONFIG.title} : {SITE_CONFIG.subtitle}
-                </em>{" "}
-                ({SITE_CONFIG.edition}).
-              </p>
-              <p>
-                Certifié{" "}
-                <strong className="font-semibold text-gray-900">
-                  GenAI dans l&apos;analyse des données
-                </strong>{" "}
-                (<em>Meta</em>),{" "}
-                <strong className="font-semibold text-gray-900">
-                  Les Bases de l&apos;IA
-                </strong>{" "}
-                (<em>Microsoft</em>) et{" "}
-                <strong className="font-semibold text-gray-900">
-                  Introduction à l&apos;IA au travail
-                </strong>{" "}
-                (<em>DataCamp</em>), il conçoit des agents d&apos;IA et des
-                automatisations fiables pensés pour passer du prototype à la
-                production réelle — selon la devise{" "}
-                <em>
-                  <strong>Mens et Manus</strong>
-                </em>{" "}
-                (« l&apos;esprit et la main »).
-              </p>
+              {isEn ? (
+                <>
+                  <p>
+                    <strong className="font-semibold text-gray-900">
+                      Karim Konate
+                    </strong>{" "}
+                    is a Computer Science student at the International Institute
+                    of Technology (<strong>IIT / VITIB</strong>, Côte
+                    d&apos;Ivoire, bilingual English track), founder of{" "}
+                    <strong className="font-semibold text-gray-900">
+                      {SITE_CONFIG.brandName}
+                    </strong>
+                    , and author of{" "}
+                    <em>
+                      {COPY_EN.title}: {COPY_EN.subtitle}
+                    </em>{" "}
+                    ({COPY_EN.edition}).
+                  </p>
+                  <p>
+                    Certified in{" "}
+                    <strong className="font-semibold text-gray-900">
+                      GenAI in Data Analytics
+                    </strong>{" "}
+                    (<em>Meta</em>),{" "}
+                    <strong className="font-semibold text-gray-900">
+                      AI Fundamentals
+                    </strong>{" "}
+                    (<em>Microsoft</em>), and{" "}
+                    <strong className="font-semibold text-gray-900">
+                      Introduction to AI at Work
+                    </strong>{" "}
+                    (<em>DataCamp</em>), he builds reliable AI agents and
+                    automations meant to move from prototype to real production
+                    — guided by the motto{" "}
+                    <em>
+                      <strong>Mens et Manus</strong>
+                    </em>{" "}
+                    (&ldquo;mind and hand&rdquo;).
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    <strong className="font-semibold text-gray-900">
+                      Karim Konate
+                    </strong>{" "}
+                    est étudiant en Computer Science à l&apos;Institut
+                    International de Technologie (<strong>IIT / VITIB</strong>,
+                    Côte d&apos;Ivoire, cursus bilingue anglais), fondateur de{" "}
+                    <strong className="font-semibold text-gray-900">
+                      {SITE_CONFIG.brandName}
+                    </strong>{" "}
+                    et auteur de{" "}
+                    <em>
+                      {SITE_CONFIG.title} : {SITE_CONFIG.subtitle}
+                    </em>{" "}
+                    ({SITE_CONFIG.edition}).
+                  </p>
+                  <p>
+                    Certifié{" "}
+                    <strong className="font-semibold text-gray-900">
+                      GenAI dans l&apos;analyse des données
+                    </strong>{" "}
+                    (<em>Meta</em>),{" "}
+                    <strong className="font-semibold text-gray-900">
+                      Les Bases de l&apos;IA
+                    </strong>{" "}
+                    (<em>Microsoft</em>) et{" "}
+                    <strong className="font-semibold text-gray-900">
+                      Introduction à l&apos;IA au travail
+                    </strong>{" "}
+                    (<em>DataCamp</em>), il conçoit des agents d&apos;IA et des
+                    automatisations fiables pensés pour passer du prototype à la
+                    production réelle — selon la devise{" "}
+                    <em>
+                      <strong>Mens et Manus</strong>
+                    </em>{" "}
+                    (« l&apos;esprit et la main »).
+                  </p>
+                </>
+              )}
               <div className="pt-1">
                 <Link
                   href="/biographie"
                   className="text-sm font-semibold text-brand underline-offset-4 hover:underline"
                 >
-                  Lire la biographie complète →
+                  {isEn ? "Read the full biography →" : "Lire la biographie complète →"}
                 </Link>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Band 3: Asymmetric book gallery carousel (spread gets 2x width + fullscreen lightbox!) */}
+        {/* Band 3: Asymmetric book gallery carousel */}
         <section className="border-t border-gray-100 bg-gray-50/70 py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="relative flex items-center gap-3 sm:gap-5">
               <button
                 type="button"
                 onClick={handlePrev}
-                aria-label="Vue précédente"
+                aria-label={isEn ? "Previous view" : "Vue précédente"}
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-900 text-white shadow-md transition hover:bg-brand"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
 
-              {/* 4-column responsive grid: single cover = 1 col, full spread = 2 cols */}
               <div className="grid flex-1 items-center gap-5 lg:grid-cols-4">
                 {visibleIndices.map((slideIdx, pos) => {
                   const slide = SLIDES[slideIdx];
+                  const slideLabel = isEn ? slide.labelEn : slide.label;
                   if (slide.type === "single") {
                     return (
                       <button
@@ -340,7 +439,7 @@ export default function BookPage() {
                           </span>
                         </div>
                         <span className="text-xs font-semibold text-gray-600 group-hover:text-brand">
-                          {slide.label}
+                          {slideLabel}
                         </span>
                       </button>
                     );
@@ -381,7 +480,8 @@ export default function BookPage() {
                         </span>
                       </div>
                       <span className="text-xs font-semibold text-gray-600 group-hover:text-brand">
-                        {slide.label} (cliquer pour agrandir)
+                        {slideLabel}{" "}
+                        {isEn ? "(click to zoom)" : "(cliquer pour agrandir)"}
                       </span>
                     </button>
                   );
@@ -391,21 +491,20 @@ export default function BookPage() {
               <button
                 type="button"
                 onClick={handleNext}
-                aria-label="Vue suivante"
+                aria-label={isEn ? "Next view" : "Vue suivante"}
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-900 text-white shadow-md transition hover:bg-brand"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
             </div>
 
-            {/* Dots indicator */}
             <div className="mt-6 flex justify-center gap-2">
               {SLIDES.map((s, i) => (
                 <button
                   key={s.id}
                   type="button"
                   onClick={() => setStartIdx(i)}
-                  aria-label={`Afficher ${s.label}`}
+                  aria-label={isEn ? s.labelEn : s.label}
                   className={`h-2 rounded-full transition-all ${
                     i === startIdx
                       ? "w-6 bg-brand"
@@ -418,7 +517,7 @@ export default function BookPage() {
         </section>
       </main>
 
-      {/* Fullscreen Lightbox (exact inspiration capture 2 AfricanGeek /book) */}
+      {/* Fullscreen Lightbox */}
       {activeLightbox && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-8"
@@ -429,7 +528,7 @@ export default function BookPage() {
           <button
             type="button"
             onClick={() => setLightboxIdx(null)}
-            aria-label="Fermer"
+            aria-label={isEn ? "Close" : "Fermer"}
             className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-gray-800/90 text-white transition hover:bg-brand"
           >
             <X className="h-5 w-5" />
@@ -443,7 +542,7 @@ export default function BookPage() {
                 (i) => (i === null ? null : (i - 1 + SLIDES.length) % SLIDES.length)
               );
             }}
-            aria-label="Image précédente"
+            aria-label={isEn ? "Previous image" : "Image précédente"}
             className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-gray-800/90 text-white transition hover:bg-brand sm:left-6"
           >
             <ChevronLeft className="h-6 w-6" />
@@ -482,7 +581,7 @@ export default function BookPage() {
               </div>
             )}
             <p className="text-sm font-medium text-white/90">
-              {activeLightbox.label}
+              {isEn ? activeLightbox.labelEn : activeLightbox.label}
             </p>
           </div>
 
@@ -494,7 +593,7 @@ export default function BookPage() {
                 i === null ? null : (i + 1) % SLIDES.length
               );
             }}
-            aria-label="Image suivante"
+            aria-label={isEn ? "Next image" : "Image suivante"}
             className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-gray-800/90 text-white transition hover:bg-brand sm:right-6"
           >
             <ChevronRight className="h-6 w-6" />
@@ -511,16 +610,14 @@ export default function BookPage() {
               alt={SITE_CONFIG.brandName}
               className="h-4 w-auto brightness-0 invert"
             />
-            <span>
-              © 2027 {SITE_CONFIG.author} · Abidjan, Côte d&apos;Ivoire
-            </span>
+            <span>© 2027 {SITE_CONFIG.author} · Abidjan, Côte d&apos;Ivoire</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/" className="transition hover:text-white">
-              Boutique
+              {isEn ? "Store" : "Boutique"}
             </Link>
             <Link href="/biographie" className="transition hover:text-white">
-              Biographie
+              {isEn ? "Biography" : "Biographie"}
             </Link>
             <a
               href={SITE_CONFIG.social.linkedin}
