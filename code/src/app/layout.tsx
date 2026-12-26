@@ -11,8 +11,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.title} — ${SITE_CONFIG.subtitle} | ${SITE_CONFIG.brandName}`,
-  description:
-    "Ebook pratique de 105 pages (12 chapitres, 30 schémas, glossaire 57 notions) pour concevoir et déployer des agents IA fiables en production. Double piste : sans code & Python.",
+  description: `Ebook pratique de ${SITE_CONFIG.pages} pages FR / ${SITE_CONFIG.pagesEn} pages EN (12 chapitres, ${SITE_CONFIG.diagrams} schémas, glossaire 57 notions) pour concevoir et déployer des agents IA fiables en production. Double piste : sans code & Python.`,
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   openGraph: {
     title: `${SITE_CONFIG.title} — ${SITE_CONFIG.edition}`,

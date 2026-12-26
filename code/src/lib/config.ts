@@ -20,7 +20,7 @@ export const SITE_CONFIG = {
     "Un ingénieur révèle comment les 1 % les plus performants conçoivent des agents d'IA.",
   edition: "Édition 2027",
   author: "Karim Konate",
-  pages: 117,
+  pages: 119,
   pagesEn: 115,
   words: "31 700+",
   diagrams: 45,
