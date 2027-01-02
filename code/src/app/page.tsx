@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import {
+  ArrowRight,
   BookOpen,
   Check,
   FileText,
@@ -106,6 +107,18 @@ export default function HomePage() {
                   English Cover ({SITE_CONFIG.pagesEn} p.)
                 </button>
               </div>
+              <a
+                href="/book"
+                className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-brand-light px-4 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-white"
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>
+                  {isEn
+                    ? "View all covers & 3D preview"
+                    : "Voir toutes les couvertures (3D & galerie)"}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
             </div>
 
             {/* Colonne droite : Offre & CTA */}
